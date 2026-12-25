@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · QX Trade Demo</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><a class="brand" href="/">QX <span>TRADE</span></a><div class="pill">PRIVATE ADMIN</div></header>
+<main class="admin-main">
+  <p class="eyebrow">CONTROL PANEL</p><h1>Demo account <em>management</em></h1>
+  <p class="muted">Sign in with the admin username <b>admin</b> and the password you set in Netlify environment variables.</p>
+  <section class="panel">
+    <h2>Update virtual balance</h2><label>New balance (USD)<input id="balanceInput" type="number" min="0" step="0.01" placeholder="10000"></label><button id="saveBalance">Save virtual balance</button>
+  </section>
+  <section class="panel">
+    <h2>Add demo transaction record</h2><div class="formgrid"><label>Type<select id="txType"><option>Deposit</option><option>Withdrawal</option></select></label><label>Amount (USD)<input id="txAmount" type="number" min="0.01" step="0.01" placeholder="250"></label></div><label>Note<input id="txNote" maxlength="100" placeholder="Demo record"></label><button id="addTx">Add simulated record</button>
+  </section>
+  <section class="panel">
+    <h2>Add simulated trade</h2><div class="formgrid"><label>Asset<input id="asset" value="EUR/USD"></label><label>Result<select id="result"><option>Win</option><option>Loss</option></select></label></div><label>Trade amount (USD)<input id="tradeAmount" type="number" min="0.01" step="0.01" placeholder="100"></label><button id="addTrade">Add demo trade</button>
+  </section>
+  <p id="message" class="message" role="status"></p><a href="/">← View public dashboard</a>
+  <p class="notice">Admin changes affect only the fictional demo account. Never enter bank details or represent these records as genuine payments.</p>
+</main><script src="/admin.js"></script></body></html>

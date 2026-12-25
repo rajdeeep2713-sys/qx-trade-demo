@@ -18,9 +18,9 @@ function json(data, status = 200, headers = {}) {
   });
 }
 
-function authorized(event) {
+function authorized(req) {
   const expected = process.env.ADMIN_PASSWORD;
-  const auth = event.headers.authorization || event.headers.Authorization || "";
+  const auth = req.headers.get("authorization") || "";
   if (!expected || !auth.startsWith("Basic ")) return false;
   try {
     const decoded = Buffer.from(auth.slice(6), "base64").toString("utf8");
@@ -31,8 +31,8 @@ function authorized(event) {
   }
 }
 
-export default async (event) => {
-  if (event.httpMethod === "GET") {
+export default async (req) => {
+  if (req.method === "GET") {
     let data = await store.get(KEY, { type: "json" });
     if (!data) {
       data = initial;
@@ -41,11 +41,11 @@ export default async (event) => {
     return json(data);
   }
 
-  if (event.httpMethod !== "POST") return json({ error: "Method not allowed" }, 405);
-  if (!authorized(event)) return json({ error: "Admin login required" }, 401, { "WWW-Authenticate": 'Basic realm="Demo Admin"' });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!authorized(req)) return json({ error: "Admin login required" }, 401, { "WWW-Authenticate": 'Basic realm="Demo Admin"' });
 
   let body;
-  try { body = JSON.parse(event.body || "{}"); } catch { return json({ error: "Invalid JSON" }, 400); }
+  try { body = await req.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
 
   const data = (await store.get(KEY, { type: "json" })) || initial;
 
